@@ -90,12 +90,15 @@ export class CounterContract extends ContractBase {
   }
   
 
-  public static get storage(): ContractStorageLayout<'count'> {
+  public static get storage(): ContractStorageLayout<'count' | 'secret_hash'> {
       return {
         count: {
       slot: new Fr(1n),
+    },
+secret_hash: {
+      slot: new Fr(2n),
     }
-      } as ContractStorageLayout<'count'>;
+      } as ContractStorageLayout<'count' | 'secret_hash'>;
     }
     
 
@@ -105,23 +108,20 @@ export class CounterContract extends ContractBase {
     /** constructor() */
     constructor: (() => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
 
-    /** decrement() */
-    decrement: (() => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
-
     /** get_count() */
     get_count: (() => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
 
-    /** increment() */
-    increment: (() => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
+    /** get_secret_hash() */
+    get_secret_hash: (() => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
+
+    /** increment_with_secret(secret: field, expected_hash: field) */
+    increment_with_secret: ((secret: FieldLike, expected_hash: FieldLike) => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
 
     /** process_message(message_ciphertext: struct, message_context: struct) */
     process_message: ((message_ciphertext: FieldLike[], message_context: { tx_hash: FieldLike, unique_note_hashes_in_tx: FieldLike[], first_nullifier_in_tx: FieldLike, recipient: AztecAddressLike }) => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
 
     /** public_dispatch(selector: field) */
     public_dispatch: ((selector: FieldLike) => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
-
-    /** set_count(new_count: integer) */
-    set_count: ((new_count: (bigint | number)) => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
 
     /** sync_private_state() */
     sync_private_state: (() => ContractFunctionInteraction) & Pick<ContractMethod, 'selector'>;
