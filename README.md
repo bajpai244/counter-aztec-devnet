@@ -317,6 +317,48 @@ const SPONSORED_FPC_ADDRESS = process.env.SPONSORED_FPC_ADDRESS ||
 
 ---
 
+## Web App
+
+A browser-based web application is included for deploying and interacting with the contract from the browser.
+
+### Running the Web App
+
+```bash
+# Start development server
+npm run web:dev
+
+# Build for production
+npm run web:build
+
+# Preview production build
+npm run web:preview
+```
+
+### Web App Features
+
+- 🚀 **Deploy from Browser** - Deploy the counter contract directly from your browser
+- 🔐 **Secret Proving** - Prove knowledge of the secret (42) without revealing it
+- 🔢 **View Counter** - See the current public counter value
+- ⬆️ **Increment** - Increment the counter by proving you know the secret
+
+### How to Use
+
+1. Run `npm run web:dev` to start the development server
+2. Open http://localhost:3000 in your browser
+3. Click "Deploy Contract" (this takes 2-3 minutes for proving)
+4. Once deployed, enter the secret value "42"
+5. Click "Prove Secret & Increment"
+6. The counter will increment if the secret is correct!
+
+### Web App Architecture
+
+- **Frontend**: Vanilla TypeScript with Vite bundler
+- **Aztec SDK**: Uses `@aztec/aztec.js` and `@aztec/test-wallet/client/lazy`
+- **Proving**: Client-side proving directly in the browser
+- **Network**: Connects to Aztec Devnet
+
+---
+
 ## References
 
 ### Devnet Information

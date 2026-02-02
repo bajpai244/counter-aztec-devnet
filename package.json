@@ -5,16 +5,34 @@
   "type": "module",
   "scripts": {
     "codegen": "aztec codegen ./target/counter-Counter.json -o ./artifacts",
-    "deploy": "tsx deploy.ts"
+    "deploy": "tsx deploy.ts",
+    "web:dev": "cd web && webpack serve --config webpack.config.cjs",
+    "web:build": "cd web && webpack --mode=production"
   },
   "dependencies": {
     "@aztec/aztec.js": "3.0.0-devnet.6-patch.1",
-    "@aztec/test-wallet": "3.0.0-devnet.6-patch.1",
     "@aztec/l1-artifacts": "3.0.0-devnet.6-patch.1",
+    "@aztec/noir-contracts.js": "3.0.0-devnet.6-patch.1",
+    "@aztec/test-wallet": "3.0.0-devnet.6-patch.1",
+    "assert": "^2.1.0",
+    "buffer": "^6.0.3",
+    "crypto-browserify": "^3.12.0",
+    "os-browserify": "^0.3.0",
+    "path-browserify": "^1.0.1",
+    "process": "^0.11.10",
+    "stream-browserify": "^3.0.0",
+    "tty-browserify": "^0.0.1",
+    "util": "^0.12.5",
     "viem": "^2.0.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.58.1",
+    "html-webpack-plugin": "^5.6.0",
+    "ts-loader": "^9.5.1",
     "tsx": "^4.0.0",
-    "typescript": "^5.0.0"
+    "typescript": "^5.0.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^4.15.1"
   }
 }
