@@ -1,0 +1,20 @@
+{
+  "name": "counter-deploy",
+  "version": "1.0.0",
+  "description": "Deployment script for Counter contract to Aztec devnet",
+  "type": "module",
+  "scripts": {
+    "codegen": "aztec codegen ./target/counter-Counter.json -o ./artifacts",
+    "deploy": "tsx deploy.ts"
+  },
+  "dependencies": {
+    "@aztec/aztec.js": "3.0.0-devnet.6-patch.1",
+    "@aztec/test-wallet": "3.0.0-devnet.6-patch.1",
+    "@aztec/l1-artifacts": "3.0.0-devnet.6-patch.1",
+    "viem": "^2.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}

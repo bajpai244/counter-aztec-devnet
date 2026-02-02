@@ -1,0 +1,38 @@
+
+> counter-deploy@1.0.0 deploy
+> tsx deploy.ts
+
+🚀 Counter Contract Deployment to Aztec Devnet
+==================================================
+
+📡 Connecting to devnet at https://devnet-6.aztec-labs.com...
+
+👤 Creating new Schnorr account...
+   Account address: 0x0abc15eaaaa7b5c9b60c642a3b644b6c6ec219211e3adb9648dad8fa0e84ef06
+
+💰 Fetching and registering SponsoredFPC contract...
+   SponsoredFPC contract registered
+
+🔑 Deploying account...
+   (This may take a few minutes for proving on first run)
+   Account deployed in block 117394
+
+📦 Deploying Counter contract...
+
+⏳ Deployment transaction sent: 0x01104438dfd574717a008faee5d62760e51f33b732b057e330795d50e2f41e43
+   Waiting for transaction to be mined...
+
+✅ Contract deployed successfully!
+==================================================
+📍 Contract Address: 0x20bae63a191ab4cfc5e68e471f544c8298f0cc2a6d5576bf732daece8b5de67c
+🔗 View on Explorer: https://aztecscan.xyz/address/0x20bae63a191ab4cfc5e68e471f544c8298f0cc2a6d5576bf732daece8b5de67c
+==================================================
+
+🧪 Testing contract...
+   Initial count: 0
+
+⬆️  Incrementing counter...
+   Incremented in block 117398
+   New count: 1
+
+✨ Deployment and test complete!
